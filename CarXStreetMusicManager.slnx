@@ -1,0 +1,18 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/CarXStreetMusicManager.Core/CarXStreetMusicManager.Core.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+    </Project>
+    <Project Path="src/CarXStreetMusicManager/CarXStreetMusicManager.csproj" DefaultStartup="true">
+      <Platform Solution="*|x64" Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CarXStreetMusicManager.Core.Tests/CarXStreetMusicManager.Core.Tests.csproj">
+      <Platform Solution="*|x64" Project="Any CPU" />
+    </Project>
+  </Folder>
+</Solution>

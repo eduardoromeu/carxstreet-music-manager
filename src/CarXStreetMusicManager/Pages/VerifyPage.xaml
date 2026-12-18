@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CarXStreetMusicManager.Pages.VerifyPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Padding="24" RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="VerifyButton" Click="VerifyButton_Click" />
+            <Button x:Name="RepairButton" Click="RepairButton_Click" />
+        </StackPanel>
+        <InfoBar x:Name="SummaryBar" Grid.Row="1" IsOpen="True" IsClosable="False" />
+        <ListView x:Name="IssueList" Grid.Row="2" />
+    </Grid>
+</Page>

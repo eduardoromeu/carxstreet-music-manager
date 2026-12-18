@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>CarX Street Music Manager</value></data>
+  <data name="NavLibrary" xml:space="preserve"><value>Biblioteca</value></data>
+  <data name="NavSituations" xml:space="preserve"><value>Situações</value></data>
+  <data name="NavVerify" xml:space="preserve"><value>Verificar</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Configurações</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Configuração inicial</value></data>
+  <data name="SetupDetect" xml:space="preserve"><value>Detectar jogo</value></data>
+  <data name="SetupGamePath" xml:space="preserve"><value>Pasta do jogo ou CustomMusic</value></data>
+  <data name="Browse" xml:space="preserve"><value>Procurar</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Back" xml:space="preserve"><value>Voltar</value></data>
+  <data name="Finish" xml:space="preserve"><value>Concluir</value></data>
+  <data name="ScanSummary" xml:space="preserve"><value>Encontrados {0} arquivos reais, {1} links e {2} links quebrados.</value></data>
+  <data name="DuplicateTitle" xml:space="preserve"><value>Arquivos duplicados encontrados</value></data>
+  <data name="DuplicateHelp" xml:space="preserve"><value>O mesmo nome de arquivo aparece em mais de uma pasta. Escolha o que fazer com as cópias idênticas. Arquivos conflitantes com o mesmo nome precisam de uma escolha de origem.</value></data>
+  <data name="UnifyDuplicates" xml:space="preserve"><value>Unificar cópias idênticas e manter um arquivo de origem</value></data>
+  <data name="KeepCopies" xml:space="preserve"><value>Manter as cópias como estão</value></data>
+  <data name="ConflictChoice" xml:space="preserve"><value>Escolher o arquivo de origem</value></data>
+  <data name="StorageTitle" xml:space="preserve"><value>Onde os arquivos de áudio devem ficar?</value></data>
+  <data name="MoveLibrary" xml:space="preserve"><value>Mover os arquivos para uma pasta de biblioteca separada</value></data>
+  <data name="KeepOriginal" xml:space="preserve"><value>Manter os arquivos na pasta original e salvar esse caminho</value></data>
+  <data name="LibraryPath" xml:space="preserve"><value>Pasta da biblioteca</value></data>
+  <data name="LinkWarning" xml:space="preserve"><value>Se você mover, renomear ou apagar um arquivo de áudio de origem, os links simbólicos nas pastas do jogo vão quebrar. Mover só a pasta do jogo não quebra links absolutos.</value></data>
+  <data name="SymlinkMissing" xml:space="preserve"><value>O Windows não conseguiu criar um link simbólico. Ative o Modo de Desenvolvedor e tente de novo.</value></data>
+  <data name="OpenDeveloperSettings" xml:space="preserve"><value>Abrir configurações de desenvolvedor</value></data>
+  <data name="AddTracks" xml:space="preserve"><value>Adicionar músicas</value></data>
+  <data name="Verify" xml:space="preserve"><value>Verificar</value></data>
+  <data name="RepairLinks" xml:space="preserve"><value>Reparar links</value></data>
+  <data name="EditMetadata" xml:space="preserve"><value>Editar metadados</value></data>
+  <data name="Title" xml:space="preserve"><value>Título</value></data>
+  <data name="Artist" xml:space="preserve"><value>Artista</value></data>
+  <data name="Album" xml:space="preserve"><value>Álbum</value></data>
+  <data name="Cover" xml:space="preserve"><value>Capa</value></data>
+  <data name="Save" xml:space="preserve"><value>Salvar</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="FillTitleFromFile" xml:space="preserve"><value>Preencher título a partir do nome do arquivo</value></data>
+  <data name="SwapTitleArtist" xml:space="preserve"><value>Trocar título e artista</value></data>
+  <data name="ApplyCoverSelected" xml:space="preserve"><value>Aplicar capa às faixas selecionadas</value></data>
+  <data name="ChooseCover" xml:space="preserve"><value>Escolher capa</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="LanguageSystem" xml:space="preserve"><value>Sistema</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Reinicie o app para aplicar o idioma.</value></data>
+  <data name="GamePath" xml:space="preserve"><value>Pasta do jogo</value></data>
+  <data name="CustomMusicPath" xml:space="preserve"><value>Pasta CustomMusic</value></data>
+  <data name="RecheckSymlink" xml:space="preserve"><value>Verificar permissão de link simbólico</value></data>
+  <data name="OpenLibrary" xml:space="preserve"><value>Abrir pasta da biblioteca</value></data>
+  <data name="OpenGame" xml:space="preserve"><value>Abrir pasta do jogo</value></data>
+  <data name="SituationRace" xml:space="preserve"><value>Corridas</value></data>
+  <data name="SituationStreet" xml:space="preserve"><value>Free roam</value></data>
+  <data name="SituationStyling" xml:space="preserve"><value>Estética</value></data>
+  <data name="SituationTuning" xml:space="preserve"><value>Tuning</value></data>
+  <data name="SituationShowroom" xml:space="preserve"><value>Loja</value></data>
+  <data name="HealthOk" xml:space="preserve"><value>OK</value></data>
+  <data name="HealthBrokenLink" xml:space="preserve"><value>Link quebrado</value></data>
+  <data name="HealthMissingSource" xml:space="preserve"><value>Arquivo de origem ausente</value></data>
+  <data name="HealthMissingLink" xml:space="preserve"><value>Link ausente</value></data>
+  <data name="HealthUnexpectedRealFile" xml:space="preserve"><value>Arquivo real inesperado</value></data>
+  <data name="HealthUnsupportedFormat" xml:space="preserve"><value>Formato não suportado</value></data>
+  <data name="HealthMissingTitle" xml:space="preserve"><value>Título ausente</value></data>
+  <data name="HealthMissingArtist" xml:space="preserve"><value>Artista ausente</value></data>
+  <data name="HealthMissingCover" xml:space="preserve"><value>Capa ausente</value></data>
+  <data name="HealthTitleMatchesFileName" xml:space="preserve"><value>Título igual ao nome do arquivo</value></data>
+  <data name="HealthSwappedTitleArtist" xml:space="preserve"><value>Título e artista parecem trocados</value></data>
+  <data name="NoIssues" xml:space="preserve"><value>Nenhum problema encontrado.</value></data>
+  <data name="IssuesFound" xml:space="preserve"><value>{0} problema(s) encontrado(s).</value></data>
+  <data name="MetadataSaved" xml:space="preserve"><value>Metadados salvos. Reabra o jogo se o HUD ainda mostrar o nome ou a capa antigos.</value></data>
+  <data name="WavMetadataNote" xml:space="preserve"><value>Metadados de WAV são menos confiáveis no HUD do jogo. MP3 é o recomendado.</value></data>
+  <data name="ImportFailed" xml:space="preserve"><value>Falha na importação</value></data>
+  <data name="SelectTrack" xml:space="preserve"><value>Selecione uma faixa para editar os metadados.</value></data>
+  <data name="AssignedSituations" xml:space="preserve"><value>Situações</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="FileName" xml:space="preserve"><value>Arquivo</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Atualizar</value></data>
+</root>
