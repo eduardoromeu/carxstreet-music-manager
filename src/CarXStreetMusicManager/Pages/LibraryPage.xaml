@@ -38,16 +38,26 @@
                 </DropDownButton.Flyout>
             </DropDownButton>
         </Grid>
+        
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <!--<TextBlock x:Name="TrackCountLabel" 
+               Grid.Column="0" 
+               VerticalAlignment="Center"
+               Text="{x:Bind ViewModel.TrackCountLabel, Mode=OneWay}" />-->
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <InfoBar
-                x:Name="SummaryBar"
-                Message="{x:Bind ViewModel.Summary, Mode=OneWay}"
-                IsOpen="True"
-                IsClosable="False"
-                Severity="Informational" />
-            <TextBlock x:Name="TrackCountLabel" Grid.Column="1" VerticalAlignment="Center"
-                       Text="{x:Bind ViewModel.TrackCountLabel, Mode=OneWay}" />
+            <InfoBar x:Name="TrackCountBar"
+             Grid.Column="0"
+             Message="{x:Bind ViewModel.TrackCountLabel, Mode=OneWay}"
+             IsOpen="True"
+             IsClosable="False"
+             Severity="Success" />
+            
+            <InfoBar x:Name="SummaryBar"
+             Grid.Column="1"
+             Message="{x:Bind ViewModel.Summary, Mode=OneWay}"
+             IsOpen="True"
+             IsClosable="False"
+             Severity="Informational" />
         </Grid>
 
         <ListView
