@@ -29,7 +29,6 @@ public sealed class AppSession
     {
         Settings = SettingsStore.Load();
         Catalog = CatalogStore.Load();
-        ApplyLanguage();
     }
 
     public void Save()
@@ -56,14 +55,6 @@ public sealed class AppSession
         LastIssues = Health.Check(Settings, Catalog);
         Changed?.Invoke(this, EventArgs.Empty);
         return LastIssues;
-    }
-
-    public void ApplyLanguage()
-    {
-        if (!string.IsNullOrWhiteSpace(Settings.Language))
-        {
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = Settings.Language;
-        }
     }
 
     public static string SituationLabel(string situation) => situation switch

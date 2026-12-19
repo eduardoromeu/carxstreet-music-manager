@@ -9,7 +9,6 @@ public sealed partial class ShellPage : Page
     {
         InitializeComponent();
         LibraryItem.Content = Loc.Get("NavLibrary");
-        SituationsItem.Content = Loc.Get("NavSituations");
         VerifyItem.Content = Loc.Get("NavVerify");
         SettingsItem.Content = Loc.Get("NavSettings");
         NavView.SelectedItem = LibraryItem;
@@ -25,7 +24,6 @@ public sealed partial class ShellPage : Page
 
         var page = item.Tag switch
         {
-            "situations" => typeof(SituationsPage),
             "verify" => typeof(VerifyPage),
             "settings" => typeof(SettingsPage),
             _ => typeof(LibraryPage)

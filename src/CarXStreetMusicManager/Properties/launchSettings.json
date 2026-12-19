@@ -1,5 +1,8 @@
 {
   "profiles": {
+    "CarXStreetMusicManager (MSIX)": {
+      "commandName": "MsixPackage"
+    },
     "CarXStreetMusicManager (Unpackaged)": {
       "commandName": "Project"
     }

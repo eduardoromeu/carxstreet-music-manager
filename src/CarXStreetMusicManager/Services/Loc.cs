@@ -4,14 +4,27 @@ namespace CarXStreetMusicManager.Services;
 
 public static class Loc
 {
+    // Use one language for the whole session, including pages opened after a settings change.
+    private static readonly string? Language = AppSession.Current.Settings.Language;
     private static ResourceManager? _manager;
+    private static ResourceContext? _context;
 
     public static string Get(string key)
     {
         try
         {
             _manager ??= new ResourceManager();
-            var candidate = _manager.MainResourceMap.TryGetValue($"Resources/{key}");
+            if (_context is null)
+            {
+                var context = _manager.CreateResourceContext();
+                if (!string.IsNullOrWhiteSpace(Language))
+                {
+                    context.QualifierValues["Language"] = Language;
+                }
+                _context = context;
+            }
+
+            var candidate = _manager.MainResourceMap.TryGetValue($"Resources/{key}", _context);
             if (candidate is not null)
             {
                 return candidate.ValueAsString;
@@ -22,8 +35,7 @@ public static class Loc
             // Fall back to the embedded dictionaries when PRI lookup is unavailable.
         }
 
-        var language = AppSession.Current.Settings.Language
-                       ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
+        var language = Language ?? System.Globalization.CultureInfo.CurrentUICulture.Name;
         var table = language.StartsWith("pt", StringComparison.OrdinalIgnoreCase) ? Portuguese : English;
         return table.TryGetValue(key, out var value) ? value : key;
     }
@@ -35,7 +47,11 @@ public static class Loc
     {
         ["AppTitle"] = "CarX Street Music Manager",
         ["NavLibrary"] = "Library",
-        ["NavSituations"] = "Situations",
+        ["Filter"] = "Filter",
+        ["MatchAnySituation"] = "Match any selected situation",
+        ["ClearFilter"] = "Clear filter",
+        ["TrackCount"] = "Showing {0} of {1}",
+        ["NoMatchingTracks"] = "No tracks match this filter.",
         ["NavVerify"] = "Verify",
         ["NavSettings"] = "Settings",
         ["SetupTitle"] = "First-time setup",
@@ -112,7 +128,11 @@ public static class Loc
     {
         ["AppTitle"] = "CarX Street Music Manager",
         ["NavLibrary"] = "Biblioteca",
-        ["NavSituations"] = "Situações",
+        ["Filter"] = "Filtro",
+        ["MatchAnySituation"] = "Qualquer situação selecionada",
+        ["ClearFilter"] = "Limpar filtro",
+        ["TrackCount"] = "Exibindo {0} de {1}",
+        ["NoMatchingTracks"] = "Nenhuma música corresponde ao filtro.",
         ["NavVerify"] = "Verificar",
         ["NavSettings"] = "Configurações",
         ["SetupTitle"] = "Configuração inicial",

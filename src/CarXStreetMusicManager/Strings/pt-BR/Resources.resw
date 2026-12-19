@@ -6,7 +6,11 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <data name="AppTitle" xml:space="preserve"><value>CarX Street Music Manager</value></data>
   <data name="NavLibrary" xml:space="preserve"><value>Biblioteca</value></data>
-  <data name="NavSituations" xml:space="preserve"><value>Situações</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filtro</value></data>
+  <data name="MatchAnySituation" xml:space="preserve"><value>Qualquer situação selecionada</value></data>
+  <data name="ClearFilter" xml:space="preserve"><value>Limpar filtro</value></data>
+  <data name="TrackCount" xml:space="preserve"><value>Exibindo {0} de {1}</value></data>
+  <data name="NoMatchingTracks" xml:space="preserve"><value>Nenhuma música corresponde ao filtro.</value></data>
   <data name="NavVerify" xml:space="preserve"><value>Verificar</value></data>
   <data name="NavSettings" xml:space="preserve"><value>Configurações</value></data>
   <data name="SetupTitle" xml:space="preserve"><value>Configuração inicial</value></data>

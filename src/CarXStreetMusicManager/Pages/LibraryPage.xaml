@@ -3,7 +3,8 @@
     x:Class="CarXStreetMusicManager.Pages.LibraryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:CarXStreetMusicManager.ViewModels">
+    xmlns:vm="using:CarXStreetMusicManager.ViewModels"
+    NavigationCacheMode="Required">
     <Grid Padding="24" RowSpacing="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -11,19 +12,43 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal" Spacing="8">
-            <Button x:Name="AddButton" Click="AddButton_Click" />
-            <Button x:Name="VerifyButton" Click="VerifyButton_Click" />
-            <Button x:Name="EditButton" Click="EditButton_Click" />
-            <Button x:Name="CoverButton" Click="CoverButton_Click" />
-        </StackPanel>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="AddButton" Click="AddButton_Click" />
+                    <Button x:Name="VerifyButton" Click="VerifyButton_Click" />
+                    <Button x:Name="EditButton" Click="EditButton_Click" />
+                    <Button x:Name="CoverButton" Click="CoverButton_Click" />
+                </StackPanel>
+            </ScrollViewer>
+            <DropDownButton x:Name="FilterButton" Grid.Column="1" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE71C;" FontSize="14" />
+                    <TextBlock x:Name="FilterLabel" />
+                </StackPanel>
+                <DropDownButton.Flyout>
+                    <Flyout>
+                        <StackPanel Spacing="8" MinWidth="200">
+                            <TextBlock x:Name="FilterHeading" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <StackPanel x:Name="FilterOptions" />
+                            <Button x:Name="ClearFilterButton" HorizontalAlignment="Stretch" Click="ClearFilter_Click" />
+                        </StackPanel>
+                    </Flyout>
+                </DropDownButton.Flyout>
+            </DropDownButton>
+        </Grid>
 
-        <InfoBar
-            x:Name="SummaryBar"
-            Grid.Row="1"
-            IsOpen="True"
-            IsClosable="False"
-            Severity="Informational" />
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <InfoBar
+                x:Name="SummaryBar"
+                Message="{x:Bind ViewModel.Summary, Mode=OneWay}"
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Informational" />
+            <TextBlock x:Name="TrackCountLabel" Grid.Column="1" VerticalAlignment="Center"
+                       Text="{x:Bind ViewModel.TrackCountLabel, Mode=OneWay}" />
+        </Grid>
 
         <ListView
             x:Name="TrackList"

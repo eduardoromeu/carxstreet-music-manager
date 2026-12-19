@@ -45,7 +45,6 @@ public sealed partial class SettingsPage : Page
         var language = item.Tag as string;
         AppSession.Current.Settings.Language = string.IsNullOrWhiteSpace(language) ? null : language;
         AppSession.Current.Save();
-        AppSession.Current.ApplyLanguage();
         SymlinkBar.Message = Loc.Get("RestartRequired");
     }
 

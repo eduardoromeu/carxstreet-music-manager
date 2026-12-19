@@ -11,3 +11,10 @@ artifacts/
 TestResults/
 *.nupkg
 project.lock.json
+AppPackages/
+BundleArtifacts/
+*.pfx
+*.p12
+*.cer
+*.msix
+*.msixbundle
