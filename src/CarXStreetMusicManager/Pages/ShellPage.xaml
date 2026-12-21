@@ -7,7 +7,7 @@
         x:Name="NavView"
         IsBackButtonVisible="Collapsed"
         IsSettingsVisible="False"
-        PaneDisplayMode="Left"
+        PaneDisplayMode="Top"
         SelectionChanged="NavView_SelectionChanged">
         <NavigationView.MenuItems>
             <NavigationViewItem x:Name="LibraryItem" Tag="library">
