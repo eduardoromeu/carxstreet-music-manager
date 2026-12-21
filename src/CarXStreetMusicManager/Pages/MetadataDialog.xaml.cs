@@ -1,5 +1,6 @@
 using CarXStreetMusicManager.Core.Models;
 using CarXStreetMusicManager.Services;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.Storage.Streams;
@@ -8,16 +9,17 @@ namespace CarXStreetMusicManager.Pages;
 
 public sealed partial class MetadataDialog : ContentDialog
 {
-    private readonly TrackRecord _track;
-    private TrackMetadata _metadata;
+    private readonly TrackMetadata? _original;
+    private readonly string _fileName;
     private byte[]? _coverBytes;
     private string? _coverMime;
 
-    public MetadataDialog(TrackRecord track)
+    public MetadataDialog(IReadOnlyList<TrackRecord> tracks)
     {
-        _track = track;
+        var multiple = tracks.Count > 1;
+        _fileName = multiple ? string.Empty : tracks[0].FileName;
         InitializeComponent();
-        Title = Loc.Get("EditMetadata");
+        Title = multiple ? Loc.Format("EditMetadataBatch", tracks.Count) : Loc.Get("EditMetadata");
         PrimaryButtonText = Loc.Get("Save");
         CloseButtonText = Loc.Get("Cancel");
         TitleBox.Header = Loc.Get("Title");
@@ -26,30 +28,54 @@ public sealed partial class MetadataDialog : ContentDialog
         FillTitleButton.Content = Loc.Get("FillTitleFromFile");
         SwapButton.Content = Loc.Get("SwapTitleArtist");
         CoverButton.Content = Loc.Get("ChooseCover");
-        NoteBar.Message = Path.GetExtension(track.FileName).Equals(".wav", StringComparison.OrdinalIgnoreCase)
-            ? Loc.Get("WavMetadataNote")
-            : Loc.Get("MetadataSaved");
+        if (multiple)
+        {
+            TitleBox.IsEnabled = false;
+            FillTitleButton.Visibility = SwapButton.Visibility = Visibility.Collapsed;
+            TitleBox.PlaceholderText = ArtistBox.PlaceholderText = AlbumBox.PlaceholderText = Loc.Get("KeepExisting");
+            CoverImage.Visibility = Visibility.Collapsed;
+            NoteBar.Message = Loc.Get("BatchMetadataNote");
+        }
+        else
+        {
+            _original = AppSession.Current.Metadata.Read(tracks[0].SourcePath);
+            TitleBox.Text = _original.Title;
+            ArtistBox.Text = _original.Artist;
+            AlbumBox.Text = _original.Album;
+            _ = LoadCoverAsync(_original.CoverBytes);
+            NoteBar.IsOpen = Path.GetExtension(_fileName).Equals(".wav", StringComparison.OrdinalIgnoreCase);
+            NoteBar.Message = Loc.Get("WavMetadataNote");
+        }
 
-        _metadata = File.Exists(track.SourcePath)
-            ? AppSession.Current.Metadata.Read(track.SourcePath)
-            : new TrackMetadata { Path = track.SourcePath };
-
-        TitleBox.Text = _metadata.Title;
-        ArtistBox.Text = _metadata.Artist;
-        AlbumBox.Text = _metadata.Album;
-        _coverBytes = _metadata.CoverBytes;
-        _coverMime = _metadata.CoverMimeType;
-        _ = LoadCoverAsync();
-        PrimaryButtonClick += MetadataDialog_PrimaryButtonClick;
+        IsPrimaryButtonEnabled = false;
+        TitleBox.TextChanged += OnTextChanged;
+        ArtistBox.TextChanged += OnTextChanged;
+        AlbumBox.TextChanged += OnTextChanged;
     }
 
-    private void FillTitleButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) =>
-        TitleBox.Text = AppSession.Current.Metadata.TitleFromFileName(_track.FileName);
+    public MetadataChanges Changes
+    {
+        get
+        {
+            var changes = new MetadataChanges(
+                TitleBox.Text == _original?.Title ? null : TitleBox.Text,
+                ArtistBox.Text == _original?.Artist ? null : ArtistBox.Text,
+                AlbumBox.Text == _original?.Album ? null : AlbumBox.Text,
+                _coverBytes, _coverMime);
+            return _original is null ? changes.ForBatch() : changes;
+        }
+    }
 
-    private void SwapButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) =>
+    private void OnTextChanged(object sender, TextChangedEventArgs e) =>
+        IsPrimaryButtonEnabled = Changes.HasChanges;
+
+    private void FillTitleButton_Click(object sender, RoutedEventArgs e) =>
+        TitleBox.Text = AppSession.Current.Metadata.TitleFromFileName(_fileName);
+
+    private void SwapButton_Click(object sender, RoutedEventArgs e) =>
         (TitleBox.Text, ArtistBox.Text) = (ArtistBox.Text, TitleBox.Text);
 
-    private async void CoverButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    private async void CoverButton_Click(object sender, RoutedEventArgs e)
     {
         var path = await PickerService.PickImageAsync();
         if (path is null)
@@ -57,25 +83,16 @@ public sealed partial class MetadataDialog : ContentDialog
             return;
         }
 
-        _coverBytes = await File.ReadAllBytesAsync(path);
+        var bytes = await File.ReadAllBytesAsync(path);
+        await LoadCoverAsync(bytes);
+        _coverBytes = bytes;
         _coverMime = Path.GetExtension(path).Equals(".png", StringComparison.OrdinalIgnoreCase) ? "image/png" : "image/jpeg";
-        await LoadCoverAsync();
+        IsPrimaryButtonEnabled = Changes.HasChanges;
     }
 
-    private void MetadataDialog_PrimaryButtonClick(ContentDialog sender, ContentDialogButtonClickEventArgs args)
+    private async Task LoadCoverAsync(byte[]? bytes)
     {
-        _metadata.Title = TitleBox.Text;
-        _metadata.Artist = ArtistBox.Text;
-        _metadata.Album = AlbumBox.Text;
-        _metadata.CoverBytes = _coverBytes;
-        _metadata.CoverMimeType = _coverMime;
-        _metadata.HasCover = _coverBytes is { Length: > 0 };
-        AppSession.Current.Metadata.Write(_metadata);
-    }
-
-    private async Task LoadCoverAsync()
-    {
-        if (_coverBytes is not { Length: > 0 })
+        if (bytes is not { Length: > 0 })
         {
             CoverImage.Source = null;
             return;
@@ -84,7 +101,7 @@ public sealed partial class MetadataDialog : ContentDialog
         using var stream = new InMemoryRandomAccessStream();
         using (var writer = new DataWriter(stream))
         {
-            writer.WriteBytes(_coverBytes);
+            writer.WriteBytes(bytes);
             await writer.StoreAsync();
             writer.DetachStream();
         }
@@ -93,5 +110,6 @@ public sealed partial class MetadataDialog : ContentDialog
         var image = new BitmapImage();
         await image.SetSourceAsync(stream);
         CoverImage.Source = image;
+        CoverImage.Visibility = Visibility.Visible;
     }
 }

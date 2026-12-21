@@ -36,7 +36,14 @@
   <data name="AddTracks" xml:space="preserve"><value>Add tracks</value></data>
   <data name="Verify" xml:space="preserve"><value>Verify</value></data>
   <data name="RepairLinks" xml:space="preserve"><value>Repair links</value></data>
+  <data name="PlayTrack" xml:space="preserve"><value>Play in default player</value></data>
+  <data name="PlayFailed" xml:space="preserve"><value>Could not open “{0}”. Check the default Windows app for this audio format.</value></data>
   <data name="EditMetadata" xml:space="preserve"><value>Edit metadata</value></data>
+  <data name="EditMetadataBatch" xml:space="preserve"><value>Edit metadata for {0} tracks</value></data>
+  <data name="KeepExisting" xml:space="preserve"><value>Keep each track’s value</value></data>
+  <data name="BatchMetadataNote" xml:space="preserve"><value>Only fields you fill in and a new cover you choose will apply to all selected tracks. Titles will stay unchanged.</value></data>
+  <data name="MetadataWriteFailed" xml:space="preserve"><value>Could not save metadata for {0} of {1} tracks:&#10;{2}</value></data>
+  <data name="MetadataReadFailed" xml:space="preserve"><value>Could not read metadata for “{0}”.</value></data>
   <data name="Title" xml:space="preserve"><value>Title</value></data>
   <data name="Artist" xml:space="preserve"><value>Artist</value></data>
   <data name="Album" xml:space="preserve"><value>Album</value></data>

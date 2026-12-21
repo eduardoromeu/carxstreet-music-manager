@@ -139,6 +139,72 @@ public sealed class MusicManagerTests : IDisposable
     }
 
     [Fact]
+    public void BatchMetadata_ChangesOnlyRequestedFieldsAndNeverOverwritesTitles()
+    {
+        var service = new MetadataService();
+        var paths = new[] { "first.wav", "second.wav", "unselected.wav" }
+            .Select(name => TestAudio.WriteSilentWav(Path.Combine(_root, name))).ToArray();
+        for (var i = 0; i < paths.Length; i++)
+        {
+            service.Write(new TrackMetadata
+            {
+                Path = paths[i], Title = $"Title {i}", Artist = $"Artist {i}", Album = $"Album {i}",
+                CoverBytes = [0xff, 0xd8, (byte)i, 0xff, 0xd9]
+            });
+        }
+
+        var selected = paths[..2];
+        var changes = new MetadataChanges(Title: "Do not copy", Artist: " ", Album: "Compilation");
+        Assert.Empty(service.ApplyChanges(selected, changes));
+        for (var i = 0; i < paths.Length; i++)
+        {
+            var saved = service.Read(paths[i]);
+            Assert.Equal($"Title {i}", saved.Title);
+            Assert.Equal($"Artist {i}", saved.Artist);
+            Assert.Equal(i == 2 ? "Album 2" : "Compilation", saved.Album);
+            Assert.Equal(new byte[] { 0xff, 0xd8, (byte)i, 0xff, 0xd9 }, saved.CoverBytes);
+        }
+
+        byte[] cover = [0xff, 0xd8, 42, 0xff, 0xd9];
+        Assert.Empty(service.ApplyChanges(selected, new MetadataChanges(Artist: "Band", CoverBytes: cover)));
+        foreach (var path in selected)
+        {
+            var saved = service.Read(path);
+            Assert.Equal("Band", saved.Artist);
+            Assert.Equal("Compilation", saved.Album);
+            Assert.Equal(cover, saved.CoverBytes);
+        }
+    }
+
+    [Fact]
+    public void BatchMetadata_ReportsMissingFilesAndStillUpdatesOtherTracks()
+    {
+        var service = new MetadataService();
+        var missing = Path.Combine(_root, "missing.wav");
+        var path = TestAudio.WriteSilentWav(Path.Combine(_root, "available.wav"));
+        var failed = service.ApplyChanges([missing, path], new MetadataChanges(Title: "Ignored", Artist: "Band"));
+
+        Assert.Equal(missing, Assert.Single(failed));
+        Assert.Equal("Band", service.Read(path).Artist);
+        Assert.Empty(service.Read(path).Title);
+    }
+
+    [Fact]
+    public void MetadataChanges_OnlySingleTrackAllowsTitleChangesAndClearingFields()
+    {
+        var service = new MetadataService();
+        var path = TestAudio.WriteSilentWav(Path.Combine(_root, "single.wav"));
+        service.Write(new TrackMetadata { Path = path, Title = "Old", Artist = "Artist", Album = "Old album" });
+        var changes = new MetadataChanges(Title: "New", Album: "");
+        Assert.False(changes.ForBatch().HasChanges);
+        Assert.Empty(service.ApplyChanges([path], changes));
+        var saved = service.Read(path);
+        Assert.Equal("New", saved.Title);
+        Assert.Equal("Artist", saved.Artist);
+        Assert.Empty(saved.Album);
+    }
+
+    [Fact]
     public void LibraryService_CreatesAndRemovesSituationLink()
     {
         var privilege = new SymlinkSupport().Check();

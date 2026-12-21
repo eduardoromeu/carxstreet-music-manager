@@ -16,10 +16,42 @@
             <ScrollViewer HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
                           VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button x:Name="AddButton" Click="AddButton_Click" />
-                    <Button x:Name="VerifyButton" Click="VerifyButton_Click" />
-                    <Button x:Name="EditButton" Click="EditButton_Click" />
-                    <Button x:Name="CoverButton" Click="CoverButton_Click" />
+                    <Button x:Name="AddButton" Click="AddButton_Click" AutomationProperties.Name="{x:Bind AddLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE710;" FontSize="14" />
+                            <TextBlock x:Name="AddLabel" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="VerifyButton" Click="VerifyButton_Click" AutomationProperties.Name="{x:Bind VerifyLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE73E;" FontSize="14" />
+                            <TextBlock x:Name="VerifyLabel" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="EditButton" Click="EditButton_Click" AutomationProperties.Name="{x:Bind EditMetadataLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE70F;" FontSize="14" />
+                            <TextBlock x:Name="EditMetadataLabel" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="CoverButton" Click="CoverButton_Click" AutomationProperties.Name="{x:Bind CoverLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xEB9F;" FontSize="14" />
+                            <TextBlock x:Name="CoverLabel" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="OpenGameButton" Click="OpenGameButton_Click" AutomationProperties.Name="{x:Bind OpenGameLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE7FC;" FontSize="14" />
+                            <TextBlock x:Name="OpenGameLabel" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="OpenLibraryButton" Click="OpenLibraryButton_Click" AutomationProperties.Name="{x:Bind OpenLibraryLabel.Text}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                            <TextBlock x:Name="OpenLibraryLabel" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </ScrollViewer>
             <DropDownButton x:Name="FilterButton" Grid.Column="1" HorizontalAlignment="Right">
@@ -64,22 +96,38 @@
             x:Name="TrackList"
             Grid.Row="2"
             ItemsSource="{x:Bind ViewModel.Tracks}"
-            SelectionMode="Multiple"
-            SelectedItem="{x:Bind ViewModel.SelectedTrack, Mode=TwoWay}">
+            SelectionMode="Multiple">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="vm:TrackItemViewModel">
-                    <Grid ColumnSpacing="12" Padding="4">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="220" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <StackPanel>
-                            <TextBlock Text="{x:Bind FileName}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <Grid ColumnDefinitions="Auto,*,32,Auto" ColumnSpacing="8" Padding="4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="4">
+                            <Button AutomationProperties.AutomationId="PlayTrackButton"
+                                    AutomationProperties.Name="{x:Bind PlayLabel}"
+                                    ToolTipService.ToolTip="{x:Bind PlayLabel}"
+                                    Style="{StaticResource SubtleButtonStyle}" Width="32" Height="32" Padding="0"
+                                    Click="PlayTrack_Click">
+                                <FontIcon Glyph="&#xE768;" FontSize="16" />
+                            </Button>
+                            <Button AutomationProperties.AutomationId="EditTrackButton"
+                                    AutomationProperties.Name="{x:Bind EditLabel}"
+                                    ToolTipService.ToolTip="{x:Bind EditLabel}"
+                                    Style="{StaticResource SubtleButtonStyle}" Width="32" Height="32" Padding="0"
+                                    Click="EditTrack_Click">
+                                <FontIcon Glyph="&#xE70F;" FontSize="16" />
+                            </Button>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{x:Bind FileName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
                             <TextBlock Text="{x:Bind SourcePath}" Opacity="0.7" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
-                        <TextBlock Grid.Column="1" Text="{x:Bind Status}" VerticalAlignment="Center" TextWrapping="Wrap" />
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                        <Grid Grid.Column="2" Height="32" Background="Transparent"
+                              Visibility="{x:Bind HasProblem, Mode=OneWay}"
+                              ToolTipService.ToolTip="{x:Bind Status, Mode=OneWay}">
+                            <FontIcon Glyph="&#xE7BA;" FontSize="18" Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                      AutomationProperties.AutomationId="TrackWarning"
+                                      AutomationProperties.Name="{x:Bind Status, Mode=OneWay}" />
+                        </Grid>
+                        <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
                             <CheckBox IsChecked="{x:Bind Race, Mode=OneWay}" Click="Situation_Click" Tag="race_music" Loaded="SituationBox_Loaded" />
                             <CheckBox IsChecked="{x:Bind Street, Mode=OneWay}" Click="Situation_Click" Tag="radio_streetbeat" Loaded="SituationBox_Loaded" />
                             <CheckBox IsChecked="{x:Bind Styling, Mode=OneWay}" Click="Situation_Click" Tag="radio_styling" Loaded="SituationBox_Loaded" />

@@ -14,7 +14,6 @@ public partial class LibraryViewModel : ObservableObject
     public ObservableCollection<TrackItemViewModel> Tracks { get; } = [];
     public bool IsFilterActive => _situationFilter.Count != GameSituations.All.Count;
 
-    [ObservableProperty] public partial TrackItemViewModel? SelectedTrack { get; set; }
     [ObservableProperty] public partial string Summary { get; set; } = string.Empty;
     [ObservableProperty] public partial string TrackCountLabel { get; set; } = string.Empty;
 
@@ -26,14 +25,12 @@ public partial class LibraryViewModel : ObservableObject
 
     private void Reload()
     {
-        var selectedId = SelectedTrack?.Track.Id;
         _allTracks = AppSession.Current.Catalog.Tracks
             .OrderBy(t => t.FileName, StringComparer.OrdinalIgnoreCase)
             .Select(t => new TrackItemViewModel(t))
             .ToList();
         Tracks.Clear();
         ApplyFilter();
-        SelectedTrack = Tracks.FirstOrDefault(t => t.Track.Id == selectedId) ?? Tracks.FirstOrDefault();
     }
 
     public void SetFilter(IEnumerable<string> situations)

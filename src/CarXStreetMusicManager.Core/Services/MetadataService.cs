@@ -24,22 +24,68 @@ public sealed class MetadataService
         };
     }
 
-    public void Write(TrackMetadata metadata)
+    public void Write(TrackMetadata metadata) =>
+        WriteChanges(metadata.Path, new MetadataChanges(metadata.Title, metadata.Artist, metadata.Album,
+            metadata.CoverBytes, metadata.CoverMimeType));
+
+    public IReadOnlyList<string> ApplyChanges(IReadOnlyList<string> paths, MetadataChanges changes)
     {
-        using var file = TagLib.File.Create(metadata.Path);
-        file.Tag.Title = metadata.Title;
-        file.Tag.Performers = string.IsNullOrWhiteSpace(metadata.Artist) ? [] : [metadata.Artist];
-        file.Tag.Album = metadata.Album;
-        if (metadata.CoverBytes is { Length: > 0 })
+        if (paths.Count > 1)
+        {
+            changes = changes.ForBatch();
+        }
+        if (!changes.HasChanges)
+        {
+            return [];
+        }
+
+        var failed = new List<string>();
+        foreach (var path in paths.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (!Path.IsPathFullyQualified(path) || !GameSituations.IsSupportedAudio(path) || !System.IO.File.Exists(path))
+            {
+                failed.Add(path);
+                continue;
+            }
+
+            try
+            {
+                WriteChanges(path, changes);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+                                       or CorruptFileException or UnsupportedFormatException)
+            {
+                failed.Add(path);
+            }
+        }
+        return failed;
+    }
+
+    private static void WriteChanges(string path, MetadataChanges changes)
+    {
+        using var file = TagLib.File.Create(path);
+        if (changes.Title is not null)
+        {
+            file.Tag.Title = changes.Title;
+        }
+        if (changes.Artist is not null)
+        {
+            file.Tag.Performers = string.IsNullOrWhiteSpace(changes.Artist) ? [] : [changes.Artist];
+        }
+        if (changes.Album is not null)
+        {
+            file.Tag.Album = changes.Album;
+        }
+        if (changes.CoverBytes is { Length: > 0 })
         {
             file.Tag.Pictures =
             [
                 new Picture
                 {
                     Type = PictureType.FrontCover,
-                    MimeType = metadata.CoverMimeType ?? GuessMime(metadata.CoverBytes),
+                    MimeType = changes.CoverMimeType ?? GuessMime(changes.CoverBytes),
                     Description = "Cover",
-                    Data = metadata.CoverBytes
+                    Data = changes.CoverBytes
                 }
             ];
         }
@@ -47,14 +93,8 @@ public sealed class MetadataService
         file.Save();
     }
 
-    public void SetCover(string path, byte[] bytes, string? mimeType)
-    {
-        var metadata = Read(path);
-        metadata.CoverBytes = bytes;
-        metadata.CoverMimeType = mimeType ?? GuessMime(bytes);
-        metadata.HasCover = true;
-        Write(metadata);
-    }
+    public void SetCover(string path, byte[] bytes, string? mimeType) =>
+        WriteChanges(path, new MetadataChanges(CoverBytes: bytes, CoverMimeType: mimeType));
 
     public string TitleFromFileName(string fileName)
     {

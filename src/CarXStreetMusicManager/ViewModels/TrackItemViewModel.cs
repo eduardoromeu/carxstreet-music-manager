@@ -22,6 +22,8 @@ public partial class TrackItemViewModel : ObservableObject
     public TrackRecord Track { get; }
     public string FileName { get; }
     public string SourcePath { get; }
+    public string PlayLabel => $"{Loc.Get("PlayTrack")}: {FileName}";
+    public string EditLabel => $"{Loc.Get("EditMetadata")}: {FileName}";
 
     [ObservableProperty] public partial bool Race { get; set; }
     [ObservableProperty] public partial bool Street { get; set; }
@@ -34,13 +36,15 @@ public partial class TrackItemViewModel : ObservableObject
     public void RefreshStatus()
     {
         var issues = AppSession.Current.LastIssues
-            .Where(i => i.TrackId == Track.Id || string.Equals(i.FileName, Track.FileName, StringComparison.OrdinalIgnoreCase))
+            .Where(i => i.TrackId is null
+                ? string.Equals(i.FileName, Track.FileName, StringComparison.OrdinalIgnoreCase)
+                : i.TrackId == Track.Id)
             .Where(i => i.IsProblem)
             .Select(i => AppSession.HealthLabel(i.Kind))
             .Distinct()
             .ToList();
 
         HasProblem = issues.Count > 0;
-        Status = HasProblem ? string.Join(", ", issues) : Loc.Get("HealthOk");
+        Status = HasProblem ? string.Join(Environment.NewLine, issues) : Loc.Get("HealthOk");
     }
 }
